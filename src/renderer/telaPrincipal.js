@@ -40,12 +40,6 @@ let idEditar = null;
 let idTarefaParaExcluir = null;
 let filtroAtual = "todas";
 
-const ordemPrioridade = {
-    alta: 0,
-    media: 1,
-    baixa: 2
-};
-
 function salvarTarefas() {
     localStorage.setItem(CHAVE_TAREFAS, JSON.stringify(tarefas));
 
@@ -219,17 +213,18 @@ formTarefa.addEventListener("submit", (e) => {
         btnCancelarEdicao.classList.add("oculto");
     } else {
         const novaTarefa = {
-        id: Date.now(),
-        texto: texto,
-        data: tarefaData.value,
-        hora: tarefaHora.value,
-        prioridade: tarefaPrioridade.value,
-        categoria: tarefaCategoria.value.trim(),
-        concluida: false
-    };
+            id: Date.now(),
+            texto: texto,
+            data: tarefaData.value,
+            hora: tarefaHora.value,
+            prioridade: tarefaPrioridade.value,
+            categoria: tarefaCategoria.value.trim(),
+            concluida: false
+        };
 
-    tarefas.push(novaTarefa);
-}
+        tarefas.push(novaTarefa);
+    }
+
     salvarTarefas();
     renderizar();
 
@@ -321,33 +316,11 @@ listaTarefas.addEventListener("change", (e) => {
 });
 
 function filtrarEOrdenar() {
-    let visiveis = [...tarefas];
-
-    if (filtroAtual === "pendentes") {
-        visiveis = visiveis.filter((tarefa) => !tarefa.concluida);
-    } else if (filtroAtual === "concluidas") {
-        visiveis = visiveis.filter((tarefa) => tarefa.concluida);
-    }
-
-    if (ordenar.value === "recentes") {
-        visiveis.sort((a, b) => b.id - a.id);
-    } else if (ordenar.value === "data") {
-        visiveis.sort((a, b) => {
-            if (!a.data && !b.data) return 0;
-            if (!a.data) return 1;
-            if (!b.data) return -1;
-
-            return a.data.localeCompare(b.data);
-        });
-    } else if (ordenar.value === "prioridade") {
-        visiveis.sort(
-            (a, b) =>
-                ordemPrioridade[a.prioridade] -
-                ordemPrioridade[b.prioridade]
-        );
-    }
-
-    return visiveis;
+    return regrasTarefas.filtrarEOrdenar(
+        tarefas,
+        filtroAtual,
+        ordenar.value
+    );
 }
 
 function hoje() {
@@ -389,7 +362,6 @@ function atualizarContador() {
 
     contador.textContent = quantidade > 0 ? texto : "";
 }
-
 
 function atualizarCategorias() {
     const categoriasUnicas = [
