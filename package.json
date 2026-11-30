@@ -5,7 +5,9 @@
   "main": "src/main/main.js",
   "scripts": {
     "start": "electron .",
-    "test": "vitest run"
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:e2e": "node --test src/tests/e2e/tarefas.e2e.test.cjs",
+    "test:unit": "vitest run src/tests/regrasTarefas.test.mjs src/tests/telaPrincipal.integracao.test.mjs"
   },
   "repository": {
     "type": "git",
@@ -22,6 +24,7 @@
   "devDependencies": {
     "electron": "^44.9.0",
     "jsdom": "^31.0.1",
+    "playwright": "^1.65.1",
     "vitest": "^5.1.2"
   }
 }

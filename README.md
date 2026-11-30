@@ -1,6 +1,6 @@
 # Lista de Tarefas
 
-Aplicativo desktop para organizar tarefas pessoais. Foi desenvolvido com Electron, HTML, CSS e JavaScript.
+Aplicativo desktop para organizar tarefas pessoais, desenvolvido com Electron, HTML, CSS e JavaScript.
 
 ## Funcionalidades
 
@@ -43,15 +43,16 @@ Aplicativo desktop para organizar tarefas pessoais. Foi desenvolvido com Electro
 - HTML5, CSS3 e JavaScript
 - `localStorage` para armazenar usuários e tarefas no computador
 - `preload.js` e comunicação IPC do Electron para agendar lembretes e exibir notificações nativas
+- Vitest, jsdom e Playwright para os testes automatizados
 
 ## Como executar
 
-**Requisito:** Node.js 22.12 ou mais recente.
+**Requisito:** Node.js 24.15 ou mais recente.
 
 ```bash
 git clone https://github.com/Arthur-v-2006/Lista-de-taferas-To-do-list-.git
 cd Lista-de-taferas-To-do-list-
-npm install
+npm ci
 npm start
 ```
 
@@ -60,6 +61,38 @@ Para conferir a versão do Node.js:
 ```bash
 node -v
 ```
+
+## Testes automatizados
+
+Instale as dependências do projeto:
+
+```bash
+npm ci
+```
+
+Execute todos os testes — unitários, de integração e ponta a ponta:
+
+```bash
+npm test
+```
+
+Execute somente os testes unitários e de integração:
+
+```bash
+npm run test:unit
+```
+
+Execute somente o teste ponta a ponta do Electron:
+
+```bash
+npm run test:e2e
+```
+
+Os testes unitários verificam regras de filtro e ordenação de tarefas. Os testes de integração usam jsdom para simular a tela e verificar o carregamento e o salvamento de tarefas no `localStorage`.
+
+O teste ponta a ponta abre o aplicativo Electron, cria uma conta de teste, faz login e adiciona uma tarefa. Ele usa um perfil temporário, removido ao final, para não alterar os dados normais do aplicativo.
+
+O GitHub Actions executa `npm test` em um runner Windows a cada `push` ou `pull_request` direcionado à branch `main`.
 
 ## Limitações e observações
 
@@ -72,21 +105,3 @@ node -v
 ## Autor
 
 Projeto desenvolvido por Arthur como atividade de programação desktop.
-
-## Testes automatizados
-
-Instale as dependências:
-
-```bash
-npm ci
-```
-
-Execute todos os testes:
-
-```bash
-npm test
-```
-
-A suíte inclui testes unitários das regras de tarefas e testes de integração da tela com o armazenamento local simulado.
-
-O GitHub Actions executa `npm test` automaticamente em eventos de `push` e `pull_request` direcionados à branch `main`.
