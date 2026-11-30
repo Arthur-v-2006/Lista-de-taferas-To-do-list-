@@ -28,3 +28,13 @@ describe("filtrarEOrdenar", () => {
         expect(resultado.map((tarefa) => tarefa.id)).toEqual([2, 3, 1]);
     });
 });
+
+    it("retorna somente as tarefas concluídas", () => {
+        const resultado = regras.filtrarEOrdenar(
+            tarefas,
+            "concluidas",
+            "recentes"
+        );
+
+        expect(resultado.map((tarefa) => tarefa.id)).toEqual([2]);
+    });
